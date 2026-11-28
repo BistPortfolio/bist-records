@@ -1,0 +1,37 @@
+name: Viop Teminatları (Takasbank SPAN)
+
+on:
+  schedule:
+    - cron: '40 22 * * 0-4'   # 01:40 Türkiye saati, Pzt-Cum (UTC'de bir önceki gün)
+    - cron: '30 1 * * 1-5'    # 04:30 Türkiye saati
+    - cron: '15 5-15 * * 1-5' # 08:15-18:15 Türkiye saati, saat başı
+  workflow_dispatch:
+
+concurrency:
+  group: viop-teminat
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  guncelle:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+          cache: 'pip'
+
+      - name: Bağımlılıkları kur
+        run: pip install -r requirements.txt
+
+      - name: Çalıştır
+        run: python viop_teminat.py
+        env:
+          GCP_SA_KEY: ${{ secrets.GCP_SA_KEY }}
+          SPREADSHEET_ID: ${{ secrets.SPREADSHEET_ID }}
+          ZORLA: ${{ github.event_name == 'workflow_dispatch' }}
