@@ -79,6 +79,13 @@ def tablo_yaz(ws, matris, ilk_satir, ilk_sutun=1):
         print("Otomatik boyutlandırma yapılamadı:", e)
 
 
+def durum_oku(tablo, kaynak):
+    """Durum sekmesindeki kaynağın satırını (liste olarak) döndürür, yoksa boş liste."""
+    ws = sayfa_getir(tablo, DURUM_SEKMESI)
+    hucre = ws.find(kaynak, in_column=1)
+    return ws.row_values(hucre.row) if hucre else []
+
+
 def durum_yaz(tablo, kaynak, sonuc, kayit=0, basarili=False):
     """Durum sekmesinde yalnızca kendi satırını günceller."""
     ws = sayfa_getir(tablo, DURUM_SEKMESI)
