@@ -216,8 +216,10 @@ def main():
     if sayfa.col_count < n:
         sayfa.add_cols(n - sayfa.col_count)
 
-    sayfa.batch_clear([f"A{ILK_SATIR}:{harf(n - 1)}{sayfa.row_count}"])
     sayfa.update(values=satirlar, range_name=f"A{ILK_SATIR}")
+    ilk_artik = ILK_SATIR + len(satirlar)
+    if sayfa.row_count >= ilk_artik:
+        sayfa.batch_clear([f"A{ilk_artik}:{harf(n - 1)}{sayfa.row_count}"])
     print(f"{len(satirlar)} satır, {n} sütun yazıldı.")
 
 
