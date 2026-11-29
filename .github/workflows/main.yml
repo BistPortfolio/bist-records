@@ -20,8 +20,7 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - run: pip install requests gspread playwright
-      - run: playwright install --with-deps chromium
+      - run: pip install requests gspread
       - run: python main.py
         env:
           GCP_SA_KEY: ${{ secrets.GCP_SA_KEY }}
