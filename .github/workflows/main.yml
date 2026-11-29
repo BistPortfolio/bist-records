@@ -2,8 +2,15 @@ name: Borsa Verileri
 
 on:
   schedule:
-    - cron: "40 15 * * *"      # 15:40 UTC = 18:40 Türkiye saati
-  workflow_dispatch:           # elle "Run workflow" düğmesi
+    # Hafta içi 10:25-18:45 Türkiye saati (UTC+3) = 07:25-15:45 UTC, 10 dakikada bir
+    - cron: "25-55/10 7 * * 1-5"     # 10:25 - 10:55
+    - cron: "5-55/10 8-14 * * 1-5"   # 11:05 - 17:55
+    - cron: "5-45/10 15 * * 1-5"     # 18:05 - 18:45
+  workflow_dispatch:                 # elle "Run workflow" düğmesi
+
+concurrency:
+  group: borsa-verileri              # çalışmalar üst üste binmesin
+  cancel-in-progress: false
 
 jobs:
   BistAll:
