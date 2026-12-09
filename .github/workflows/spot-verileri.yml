@@ -1,4 +1,4 @@
-name: Borsa Verileri
+name: Spot Verileri
 
 on:
   schedule:
