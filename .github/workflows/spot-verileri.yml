@@ -9,7 +9,7 @@ on:
   workflow_dispatch:                 # elle "Run workflow" düğmesi
 
 concurrency:
-  group: borsa-verileri              # çalışmalar üst üste binmesin
+  group: spot-verileri              # çalışmalar üst üste binmesin
   cancel-in-progress: false
 
 jobs:
