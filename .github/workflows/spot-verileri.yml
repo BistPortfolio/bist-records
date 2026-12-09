@@ -21,6 +21,6 @@ jobs:
         with:
           python-version: "3.12"
       - run: pip install requests gspread
-      - run: python main.py
+      - run: python spot_verileri.py
         env:
           GCP_SA_KEY: ${{ secrets.GCP_SA_KEY }}
